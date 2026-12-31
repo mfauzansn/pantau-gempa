@@ -32,11 +32,11 @@ def peta(semua, baru, lokasi, judul):
            f'<text x="16" y="28" font-size="17" font-weight="600" fill="#1b2733">{judul}</text>',
            f'<path d="{titik}" stroke="#9db4c8" stroke-width="2.6" stroke-linecap="round" fill="none"/>']
     isi += [f'<circle cx="{x(b)}" cy="{y(l)}" r="{4 + 3 * (m - 4.5):.1f}" fill="#c0392b" fill-opacity="0.55" stroke="#ffffff" stroke-width="1"/>' for l, b, m in baru]
-    terpakai = []
+    terpakai = [(x(b) - 4, y(l) - 4, x(b) + 4, y(l) + 4) for _, l, b in lokasi]  # label juga tidak boleh menutupi titik lokasi
     for k, l, b in lokasi:
         px, py, w = x(b), y(l), 6.2 * len(k)
-        # Coba kanan atas, kanan bawah, kiri atas, kiri bawah; ambil yang pertama tidak menabrak label lain atau tepi.
-        for lx, ly in ((px + 6, py - 5), (px + 6, py + 13), (px - 6 - w, py - 5), (px - 6 - w, py + 13)):
+        # Coba kanan atas, kanan bawah, kanan, kiri atas, kiri bawah; ambil yang pertama tidak menabrak label lain atau tepi.
+        for lx, ly in ((px + 6, py - 5), (px + 6, py + 13), (px + 6, py + 4), (px - 6 - w, py - 5), (px - 6 - w, py + 13)):
             kotak = (lx, ly - 10, lx + w, ly + 2)
             bebas = all(kotak[2] < t[0] or kotak[0] > t[2] or kotak[3] < t[1] or kotak[1] > t[3] for t in terpakai)
             if bebas and lx > 0 and lx + w < lebar:
