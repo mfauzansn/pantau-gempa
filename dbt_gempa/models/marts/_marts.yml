@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: fct_gempa
+    description: Satu baris per gempa M4,5+ di sekitar Indonesia sejak 2020.
+    columns:
+      - { name: gempa_id, data_tests: [unique, not_null] }
+  - name: mart_lokasi_perlu_dicek
+    description: Lokasi yang perlu dihubungi sesudah gempa, menurut aturan jarak contoh.
+    data_tests:
+      - unique_kombinasi: { arguments: { kolom: [lokasi_id, gempa_id] } }
+    columns:
+      - name: gempa_id
+        data_tests:
+          - relationships: { arguments: { to: ref('fct_gempa'), field: gempa_id } }
+  - name: mart_banding_sumber
+    description: Magnitudo menurut BMKG dan USGS untuk gempa yang sama.
+    data_tests:
+      - unique_kombinasi: { arguments: { kolom: [waktu_utc, wilayah] } }
+  - name: mart_revisi
+    columns:
+      - { name: gempa_id, data_tests: [unique, not_null] }

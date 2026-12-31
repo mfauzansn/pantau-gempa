@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: gempa
+    schema: raw_gempa
+    tables:
+      - name: usgs
+        description: Versi terakhir tiap gempa dari USGS, disimpan sebagai JSON utuh.
+      - name: usgs_versi
+        description: Semua versi yang pernah terlihat.
+      - name: bmkg
+        description: Gempa M5,0+ dari BMKG, dikumpulkan dari berkas harian.
+
+models:
+  - name: stg_usgs__gempa
+    columns:
+      - { name: gempa_id, data_tests: [unique, not_null] }
+      - { name: waktu_utc, data_tests: [not_null] }
+      - { name: magnitudo, data_tests: [not_null] }
+  - name: stg_bmkg__gempa
+    columns:
+      - { name: waktu_utc, data_tests: [not_null] }
+      - { name: magnitudo, data_tests: [not_null] }

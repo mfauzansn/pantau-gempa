@@ -1,0 +1,11 @@
+warehouse.duckdb*
+data/mentah/
+dbt_gempa/target/
+dbt_gempa/logs/
+dbt_gempa/dbt_packages/
+dbt_gempa/.user.yml
+logs/
+__pycache__/
+.pytest_cache/
+.venv/
+.env

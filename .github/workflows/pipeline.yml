@@ -1,0 +1,26 @@
+# Tiap pagi: ambil gempa terbaru, bangun ulang mart, lalu simpan arsip BMKG dan laporannya di repo.
+name: pipeline
+on:
+  schedule:
+    - cron: "20 23 * * *"   # 06.20 WIB
+  workflow_dispatch:
+permissions:
+  contents: write           # untuk menyimpan data/bmkg/ dan laporan/
+concurrency: pipeline
+jobs:
+  jalan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: make semua
+      - run: cat laporan/LAPORAN.md >> "$GITHUB_STEP_SUMMARY"
+      - name: simpan arsip dan laporan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bmkg laporan
+          git diff --cached --quiet || (git commit -m "Pantauan gempa terbaru" && git push)
