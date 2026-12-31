@@ -31,9 +31,19 @@ def peta(semua, baru, lokasi, judul):
            f"<title>{judul}</title>", f'<rect width="{lebar}" height="{tinggi}" fill="#ffffff"/>',
            f'<text x="16" y="28" font-size="17" font-weight="600" fill="#1b2733">{judul}</text>',
            f'<path d="{titik}" stroke="#9db4c8" stroke-width="2.6" stroke-linecap="round" fill="none"/>']
-    isi += [f'<rect x="{x(b) - 3}" y="{y(l) - 3}" width="6" height="6" fill="#1b2733"/>'
-            f'<text x="{x(b) + 6}" y="{y(l) - 5}" font-size="11" fill="#1b2733" stroke="#ffffff" stroke-width="3" paint-order="stroke">{k}</text>' for k, l, b in lokasi]
     isi += [f'<circle cx="{x(b)}" cy="{y(l)}" r="{4 + 3 * (m - 4.5):.1f}" fill="#c0392b" fill-opacity="0.55" stroke="#ffffff" stroke-width="1"/>' for l, b, m in baru]
+    terpakai = []
+    for k, l, b in lokasi:
+        px, py, w = x(b), y(l), 6.2 * len(k)
+        # Coba kanan atas, kanan bawah, kiri atas, kiri bawah; ambil yang pertama tidak menabrak label lain atau tepi.
+        for lx, ly in ((px + 6, py - 5), (px + 6, py + 13), (px - 6 - w, py - 5), (px - 6 - w, py + 13)):
+            kotak = (lx, ly - 10, lx + w, ly + 2)
+            bebas = all(kotak[2] < t[0] or kotak[0] > t[2] or kotak[3] < t[1] or kotak[1] > t[3] for t in terpakai)
+            if bebas and lx > 0 and lx + w < lebar:
+                break
+        terpakai.append(kotak)
+        isi.append(f'<rect x="{px - 3:.1f}" y="{py - 3:.1f}" width="6" height="6" fill="#1b2733"/>'
+                   f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="11" fill="#1b2733" stroke="#ffffff" stroke-width="3" paint-order="stroke">{k}</text>')
     isi.append(f'<text x="16" y="{tinggi - 14}" font-size="13" fill="#4a5a68">Abu-abu: gempa sejak 2020. Merah: 30 hari terakhir. Kotak hitam: lokasi yang dipantau.</text>')
     return "\n".join(isi + ["</svg>"])
 
