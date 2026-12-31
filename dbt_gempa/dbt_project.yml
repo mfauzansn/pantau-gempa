@@ -1,0 +1,25 @@
+name: pantau_gempa
+version: "1.0.0"
+config-version: 2
+profile: pantau_gempa
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  # Aturan contoh untuk menentukan cabang mana yang ditelepon. Bukan ukuran bahaya: guncangan juga bergantung pada
+  # kedalaman, jenis tanah, dan bangunannya.
+  dekat_km: 100       # gempa M5,0 atau lebih
+  jauh_km: 300        # gempa M6,0 atau lebih
+
+models:
+  pantau_gempa:
+    staging: { +materialized: view, +schema: staging }
+    marts: { +materialized: table, +schema: marts }
+seeds:
+  pantau_gempa: { +schema: seeds }
+
+flags:
+  send_anonymous_usage_stats: false

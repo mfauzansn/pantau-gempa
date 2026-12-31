@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: gempa
+    schema: raw_gempa
+    tables:
+      - name: usgs
+        description: Gempa dari USGS, disimpan sebagai JSON utuh.
+
+models:
+  - name: stg_usgs__gempa
+    columns:
+      - { name: gempa_id, data_tests: [not_null] }
+      - { name: waktu_utc, data_tests: [not_null] }
+      - { name: magnitudo, data_tests: [not_null] }
